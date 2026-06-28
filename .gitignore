@@ -1,0 +1,12 @@
+# ESP-IDF build output
+build/
+
+# Generated sdkconfig (user-specific; sdkconfig.defaults is the canonical source)
+sdkconfig
+
+# IDF component manager downloads
+managed_components/
+dependencies.lock
+
+# macOS
+.DS_Store

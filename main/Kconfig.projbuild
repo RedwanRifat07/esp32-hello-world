@@ -1,0 +1,75 @@
+menu "Hello-World Blink Configuration"
+
+    config BLINK_ONBOARD_GPIO
+        int "Onboard LED GPIO number"
+        default 2
+        help
+            GPIO number for the onboard LED.
+            GPIO2 is the blue LED on ESP32 DevKitC WROOM-32.
+
+    config BLINK_ONBOARD_ON_MS
+        int "Onboard LED ON time (ms)"
+        default 500
+        help
+            Duration in milliseconds the onboard LED stays ON per cycle.
+
+    config BLINK_ONBOARD_OFF_MS
+        int "Onboard LED OFF time (ms)"
+        default 500
+        help
+            Duration in milliseconds the onboard LED stays OFF per cycle.
+
+    config BLINK_EXT1_GPIO
+        int "External LED 1 GPIO number"
+        default 4
+        help
+            GPIO number for external LED 1.
+            Connect LED anode through a 330 ohm resistor; cathode to GND.
+
+    config BLINK_EXT1_ON_MS
+        int "External LED 1 ON time (ms)"
+        default 200
+        help
+            Duration in milliseconds external LED 1 stays ON per cycle.
+
+    config BLINK_EXT1_OFF_MS
+        int "External LED 1 OFF time (ms)"
+        default 800
+        help
+            Duration in milliseconds external LED 1 stays OFF per cycle.
+
+    config BLINK_EXT2_GPIO
+        int "External LED 2 GPIO number"
+        default 5
+        help
+            GPIO number for external LED 2.
+            Connect LED anode through a 330 ohm resistor; cathode to GND.
+
+    config BLINK_EXT2_ON_MS
+        int "External LED 2 ON time (ms)"
+        default 1000
+        help
+            Duration in milliseconds external LED 2 stays ON per cycle.
+
+    config BLINK_EXT2_OFF_MS
+        int "External LED 2 OFF time (ms)"
+        default 1000
+        help
+            Duration in milliseconds external LED 2 stays OFF per cycle.
+
+    config BUTTON_GPIO
+        int "Push button GPIO number"
+        default 0
+        help
+            GPIO number for the push button (active-low, internal pull-up enabled).
+            GPIO0 is the BOOT button on ESP32 DevKitC — press it to toggle the
+            onboard LED. NOTE: holding GPIO0 LOW at reset forces download mode.
+
+    config BUTTON_DEBOUNCE_MS
+        int "Button debounce window (ms)"
+        default 50
+        help
+            Minimum milliseconds that must elapse between two accepted button
+            presses. Events arriving sooner are silently discarded.
+
+endmenu

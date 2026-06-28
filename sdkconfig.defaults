@@ -1,0 +1,11 @@
+# Pre-seed target and FreeRTOS tick rate so "idf.py build" works without menuconfig.
+# Change CONFIG_IDF_TARGET to esp32s3 or esp32c3 if using a different board,
+# then re-run: idf.py set-target <target> && idf.py build
+CONFIG_IDF_TARGET="esp32"
+
+# 1 ms tick resolution — needed for accurate 200 ms LED timing and 50 ms debounce.
+CONFIG_FREERTOS_HZ=1000
+
+# Disable brownout detector — common workaround for USB power dips during boot.
+# Re-enable (remove this line) in production hardware with a stable supply.
+CONFIG_ESP_BROWNOUT_DET=n
